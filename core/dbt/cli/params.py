@@ -32,7 +32,7 @@ KNOWN_ENV_VARS: List[str] = []
 def _create_option_and_track_env_var(
     *args: Any, **kwargs: Any
 ) -> Callable[[click.decorators.FC], click.decorators.FC]:
-    global KNOWN_ENV_VARS
+    # global KNOWN_ENV_VARS
 
     envvar = kwargs.get("envvar", None)
     if isinstance(envvar, str):
@@ -229,6 +229,7 @@ exclude_resource_type = _create_option_and_track_env_var(
             "saved_query",
             "source",
             "analysis",
+            "function",
             "model",
             "test",
             "unit_test",
